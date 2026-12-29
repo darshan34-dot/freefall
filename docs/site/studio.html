@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Storywell — Your writing studio</title>
+  <meta name="description" content="A quiet, private writing studio for your books, stories, and worlds.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="studio.html" aria-label="Storywell home">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>storywell</span>
+    </a>
+    <div class="project-name">
+      <span class="eyebrow">YOUR STORY</span>
+      <input id="project-title" aria-label="Project title" value="The Salt Between Stars">
+    </div>
+    <div class="top-actions">
+      <span id="save-status" class="save-status" role="status">Saved on this device</span>
+      <button id="export-button" class="button button-quiet" type="button">Export</button>
+      <button id="focus-button" class="button button-dark" type="button" aria-pressed="false">Focus mode</button>
+      <a class="exit-link" href="./" aria-label="Back to Freefall">Exit</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="left-rail" aria-label="Project navigation">
+      <div class="rail-section">
+        <p class="rail-label">YOUR WORKSPACE</p>
+        <button class="rail-link active" type="button" data-view="manuscript" aria-current="page">
+          <span class="rail-icon" aria-hidden="true">▤</span> Manuscript
+        </button>
+        <button class="rail-link" type="button" data-view="outline">
+          <span class="rail-icon" aria-hidden="true">☷</span> Story outline
+        </button>
+        <button class="rail-link" type="button" data-view="world">
+          <span class="rail-icon" aria-hidden="true">✳</span> World bible
+        </button>
+      </div>
+
+      <section id="chapter-navigation" class="chapter-navigation" aria-label="Chapters">
+        <div class="section-heading">
+          <p class="rail-label">CHAPTERS <span id="chapter-count">0</span></p>
+          <button id="add-chapter" class="icon-button" type="button" aria-label="Add chapter" title="Add chapter">+</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="chapter-search" type="search" placeholder="Find a chapter" aria-label="Find a chapter">
+          <kbd>Ctrl K</kbd>
+        </label>
+        <ol id="chapter-list" class="chapter-list"></ol>
+      </section>
+
+      <div class="rail-bottom">
+        <div class="avatar" aria-hidden="true">✎</div>
+        <div><strong>Writer's desk</strong><span>Private workspace</span></div>
+        <button id="backup-button" class="icon-button" type="button" title="Download a project backup" aria-label="Download a project backup">↧</button>
+        <button id="import-button" class="icon-button" type="button" title="Import a project backup" aria-label="Import a project backup">↥</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <section id="manuscript-view" class="view manuscript-view" aria-labelledby="chapter-title">
+        <div class="editor-column">
+          <div class="breadcrumbs"><span>Manuscript</span><span aria-hidden="true">/</span><span id="breadcrumb-chapter">Chapter One</span></div>
+          <div class="editor-heading">
+            <input id="chapter-title" class="chapter-title" aria-label="Chapter title" value="The lighthouse at low tide">
+            <div class="chapter-meta">
+              <span id="chapter-word-count">0 words</span><span class="meta-dot">·</span><span id="reading-time">1 min read</span>
+            </div>
+          </div>
+          <div class="format-toolbar" role="toolbar" aria-label="Writing tools">
+            <button type="button" data-format="bold" aria-label="Bold selection" title="Bold">B</button>
+            <button type="button" data-format="italic" aria-label="Italic selection" title="Italic"><i>I</i></button>
+            <span class="toolbar-divider"></span>
+            <button type="button" data-format="quote" aria-label="Format as a quotation" title="Quote">“ ”</button>
+            <button type="button" data-format="scene" aria-label="Insert a scene break" title="Scene break">＊</button>
+            <span class="toolbar-hint">Markdown supported</span>
+            <button id="fullscreen-button" class="fullscreen-button" type="button" aria-label="Toggle fullscreen editor" title="Fullscreen editor">⤢</button>
+          </div>
+          <label class="sr-only" for="chapter-body">Chapter text</label>
+          <textarea id="chapter-body" class="chapter-body" spellcheck="true" placeholder="Every story starts somewhere…"></textarea>
+          <div class="editor-footer">
+            <span>Take your time. The words will come.</span>
+            <button id="delete-chapter" class="text-button" type="button">Delete chapter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="outline-view" class="view outline-view" aria-labelledby="outline-heading" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">SHAPE YOUR STORY</p><h1 id="outline-heading">Story outline</h1>
+            <p class="page-intro">A flexible map of where your story is going. Add a few notes, or let the surprises happen.</p>
+          </div>
+          <button id="outline-add-chapter" class="button button-dark" type="button">＋ Add chapter</button>
+        </div>
+        <div id="outline-list" class="outline-list"></div>
+      </section>
+
+      <section id="world-view" class="view world-view" aria-labelledby="world-heading" hidden>
+        <div class="page-heading">
+          <div><p class="eyebrow">THE DETAILS THAT MAKE IT REAL</p><h1 id="world-heading">World bible</h1>
+            <p class="page-intro">Keep the people, places, and little truths of your story close at hand.</p>
+          </div>
+          <button id="add-world-entry" class="button button-dark" type="button">＋ New entry</button>
+        </div>
+        <div class="world-tabs" role="tablist" aria-label="Worldbuilding categories">
+          <button class="world-tab active" role="tab" id="tab-characters" aria-selected="true" aria-controls="world-grid" data-category="characters">Characters <span id="characters-count">0</span></button>
+          <button class="world-tab" role="tab" id="tab-places" aria-selected="false" aria-controls="world-grid" data-category="places">Places <span id="places-count">0</span></button>
+          <button class="world-tab" role="tab" id="tab-lore" aria-selected="false" aria-controls="world-grid" data-category="lore">Lore &amp; notes <span id="lore-count">0</span></button>
+        </div>
+        <div id="world-grid" class="world-grid" role="tabpanel" aria-labelledby="tab-characters"></div>
+      </section>
+    </main>
+
+    <aside id="right-rail" class="right-rail" aria-label="Writing companion">
+      <section class="goal-card">
+        <div class="card-title-row"><div><p class="eyebrow">CHAPTER PROGRESS</p><h2>Writing goal</h2></div><span class="goal-sun" aria-hidden="true">✳</span></div>
+        <div class="goal-count"><strong id="goal-progress">0</strong><span> / <input id="daily-goal" type="number" min="1" max="100000" value="500" aria-label="Daily word count goal"> words</span></div>
+        <div class="progress-track"><span id="goal-bar"></span></div>
+        <p id="goal-message" class="goal-message">Every word is a beginning.</p>
+      </section>
+
+      <section class="companion-card">
+        <p class="eyebrow">QUICK REFERENCE</p>
+        <h2>On this page</h2>
+        <div id="reference-content" class="reference-content"></div>
+        <button class="text-button reference-link" type="button" data-view="world">Open your world bible <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="tip-card">
+        <span class="tip-spark" aria-hidden="true">✦</span>
+        <p class="eyebrow">A NOTE FOR YOU</p>
+        <p>“You can always edit a bad page. You can't edit a blank one.”</p>
+        <span class="tip-credit">— Jodi Picoult</span>
+      </section>
+      <p class="privacy-note"><span aria-hidden="true">◉</span> Your writing stays in this browser.</p>
+    </aside>
+  </div>
+
+  <dialog id="entry-dialog" class="entry-dialog">
+    <form id="entry-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">WORLD BIBLE</p><h2 id="entry-dialog-title">New entry</h2></div><button id="close-dialog" class="icon-button" type="button" aria-label="Close">×</button></div>
+      <label class="field-label" for="entry-name">Name</label>
+      <input id="entry-name" name="name" required maxlength="100" placeholder="A name worth remembering">
+      <label class="field-label" for="entry-description">Details</label>
+      <textarea id="entry-description" name="description" rows="7" maxlength="4000" placeholder="What should future-you remember?"></textarea>
+      <div class="dialog-actions"><button id="cancel-entry" class="button button-quiet" type="button">Cancel</button><button class="button button-dark" type="submit">Save entry</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
